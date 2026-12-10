@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impossible Figure Generator</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1f2033; color: #edf2f4; font-family: system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+  canvas { width: min(900px, 100%); height: auto; border-radius: 10px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; }
+  button, select, input[type=number] { font: inherit; padding: 6px 12px; border-radius: 6px; border: 0; }
+  button { cursor: pointer; background: #ef8354; color: #1f2033; font-weight: 600; }
+  #controls { display: grid; gap: 6px 14px; grid-template-columns: max-content 180px 3em; align-items: center; }
+  #controls label { display: contents; }
+  #status { font-size: .9rem; opacity: .8; min-height: 1.2em; text-align: center; }
+  #status.bad { color: #ff9b9b; opacity: 1; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="status"></div>
+<div class="bar">
+  <label>Figure <select id="figure"></select></label>
+  <label>Palette <select id="palette"></select></label>
+  <label>Seed <input id="seed" type="number" value="1" min="1" style="width:6em"></label>
+  <button id="regen">New seed</button>
+  <button id="save">Save PNG</button>
+</div>
+<div id="controls"></div>
+
+<!-- Plain scripts, no build step, so it opens straight from the file system. Order matters. -->
+<script src="src/core.js"></script>
+<script src="src/palettes.js"></script>
+<script src="src/render.js"></script>
+<script src="src/figures/penrose-stairs.js"></script>
+<script src="src/figures/penrose-triangle.js"></script>
+<script src="src/figures/devils-trident.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
